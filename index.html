@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="top">
+            <div class="top-bar">
+                <button class="round" id="modeSwitch" aria-label="Toggle dark mode">🌙</button>
+                <span id="topDate"></span>
+                <button class="round" id="bell" aria-label="Turn on reminders">⏰</button>
+            </div>
+            <div class="today-row">
+                <div>
+                    <h1 id="dayTitle">Today</h1>
+                    <p id="dayCount">0 Tasks</p>
+                </div>
+                <button class="add-now" id="addNow">Add Now</button>
+            </div>
+        </header>
+
+        <main class="sheet">
+            <div class="strip">
+                <button class="arrow" id="prevDays" aria-label="Earlier days">‹</button>
+                <div class="days" id="days"></div>
+                <button class="arrow" id="nextDays" aria-label="Later days">›</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-view="tasks">My Tasks</button>
+                <button class="tab" data-view="cats">Categories</button>
+            </div>
+
+            <button class="pill" id="catPill" hidden></button>
+
+            <ul class="task-list" id="taskList"></ul>
+            <div class="cat-list" id="catList" hidden></div>
+        </main>
+
+        <button class="fab" id="fab" hidden aria-label="Add task">+</button>
+    </div>
+
+    <!-- Create / edit task -->
+    <div class="overlay" id="taskModal">
+        <form class="modal" id="taskForm">
+            <h2 id="taskTitle">Create Task</h2>
+
+            <label for="fCat">Activity</label>
+            <select id="fCat"></select>
+
+            <label for="fName">Name</label>
+            <input id="fName" type="text" maxlength="60" placeholder="Name" required>
+
+            <label for="fDesc">Description</label>
+            <textarea id="fDesc" rows="2" maxlength="150" placeholder="Task description..."></textarea>
+
+            <label for="fDate">Date</label>
+            <input id="fDate" type="date" required>
+
+            <div class="two">
+                <div>
+                    <label for="fStart">Start</label>
+                    <input id="fStart" type="time">
+                </div>
+                <div>
+                    <label for="fEnd">End</label>
+                    <input id="fEnd" type="time">
+                </div>
+            </div>
+
+            <label class="check-row"><input type="checkbox" id="fRemind"> ⏰ Remind me at the start time</label>
+
+            <p class="error" id="taskError"></p>
+
+            <button type="submit" class="primary" id="saveTask">Create Task</button>
+            <div class="modal-actions">
+                <button type="button" class="ghost" id="cancelTask">Cancel</button>
+                <button type="button" class="danger" id="deleteTask" hidden>Delete</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Add proof -->
+    <div class="overlay" id="proofModal">
+        <div class="modal">
+            <h2>Show your proof 📸</h2>
+            <p class="modal-task" id="proofTitle"></p>
+            <label for="proofNote">What did you do?</label>
+            <textarea id="proofNote" rows="3" maxlength="300" placeholder="Write a short note..."></textarea>
+            <label for="proofPhoto">Or add a photo</label>
+            <input type="file" id="proofPhoto" accept="image/*">
+            <img id="proofPreview" class="preview" alt="Proof preview" hidden>
+            <p class="error" id="proofError"></p>
+            <div class="modal-actions">
+                <button class="ghost" id="cancelProof">Cancel</button>
+                <button class="primary" id="confirmProof">Mark as done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View proof -->
+    <div class="overlay" id="viewModal">
+        <div class="modal">
+            <h2>Proof of completion ✅</h2>
+            <p class="modal-task" id="viewTitle"></p>
+            <p id="viewNote"></p>
+            <img id="viewImg" class="preview" alt="Proof photo" hidden>
+            <small class="muted" id="viewTime"></small>
+            <div class="modal-actions">
+                <button class="primary" id="closeView">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toasts"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
